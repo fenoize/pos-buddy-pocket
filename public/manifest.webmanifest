@@ -1,0 +1,9 @@
+{
+  "name": "POS Buddy Pocket",
+  "short_name": "POS Buddy",
+  "start_url": "/",
+  "display": "fullscreen",
+  "background_color": "#111827",
+  "theme_color": "#111827",
+  "icons": [{ "src": "/icon.svg", "sizes": "any", "type": "image/svg+xml" }]
+}

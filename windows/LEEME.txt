@@ -1,0 +1,163 @@
+POS BUDDY POCKET — Foodtruck POS
+================================
+La versión está en VERSION.txt, arriba a la izquierda de la pantalla (ej: v1.2.0)
+y en la ventana negra. Revisa que coincidan antes de probar.
+
+ACTUALIZAR A UNA VERSIÓN NUEVA (sin perder ventas ni menú):
+cierra la ventana negra y ejecuta el instalador nuevo (POS-Buddy-Pocket-vX-Instalador.exe).
+Los datos están guardados aparte y no se tocan. Los celulares y tablets se recargan solos.
+
+Punto de venta que funciona SIN INTERNET. El computador es el "cerebro":
+guarda todas las ventas e imprime los tickets. Los celulares se conectan
+al mismo router WiFi y venden como cajas adicionales.
+
+
+1. INSTALACIÓN (una sola vez)
+-----------------------------
+a) Doble clic en "POS-Buddy-Pocket-vX-Instalador.exe". No necesita Internet ni instalar
+   nada más (Node.js viene incluido).
+   Windows puede mostrar "Windows protegió su PC": toca "Más información" ->
+   "Ejecutar de todas formas". Luego acepta el permiso de administrador.
+b) El instalador deja:
+   - El programa en C:\Program Files\POS Buddy Pocket
+   - Tus datos (menú, ventas, ajustes y respaldos) APARTE, en
+     C:\ProgramData\POS Buddy Pocket\data. Desinstalar o actualizar NO los borra.
+   - Un ícono "POS Buddy Pocket" en el Escritorio y en el menú Inicio
+     (ahí también está "Carpeta de datos y respaldos").
+   - El permiso del firewall para que entren los celulares.
+   Si tenías la versión anterior (carpeta en el Escritorio), el instalador ofrece
+   copiar sus datos. Si no la encuentra, usa Admin -> Respaldo -> "Restaurar un respaldo"
+   y elige el archivo data\db.json de la carpeta antigua.
+c) Abre "POS Buddy Pocket" desde el Escritorio. Se abre una ventana negra
+   (el servidor: NO la cierres) y el navegador con el sistema.
+d) Activa la copia extra de respaldos (ver punto 6).
+e) En Admin (PIN inicial: 1234):
+   - Menú: carga los productos y precios del evento. Toca el 📷 de cada producto
+     para ponerle foto (JPG o PNG). Guarda.
+     Tip: puedes armar el menú en otro computador, usar "Exportar menú (JSON)"
+     y luego "Importar menú (JSON)" aquí. Las fotos van incluidas.
+   - Impresora y ajustes: configura la impresora, la publicidad de la comanda
+     (info del local + QR, ej. Instagram) y cambia el PIN.
+
+
+2. IMPRESORA TÉRMICA
+--------------------
+Recomendado: impresora con puerto de RED (LAN), conectada al router con cable.
+a) Imprime la hoja de autoprueba de la impresora (normalmente: apagarla, mantener
+   apretado el botón FEED y encenderla). Ahí aparece su IP, ej: 192.168.1.200.
+b) La IP de la impresora debe estar en la misma red del router.
+   Si el router reparte 192.168.0.x y la impresora dice 192.168.123.100, hay que
+   cambiar la IP de la impresora con su programa (viene en el CD/descarga del
+   fabricante) o cambiar la red del router. Hazlo antes del evento.
+c) Admin -> Impresora y ajustes -> Conexión "Red / WiFi" -> escribe la IP ->
+   "Guardar e imprimir prueba". Revisa que se lean bien las tildes y la ñ.
+   Si salen símbolos raros, marca "Quitar tildes".
+   Revisa también que salga el código QR y escanéalo con el celular.
+   Si la impresora no imprime el QR, avísale a quien te instaló el sistema.
+
+Si la impresora es USB:
+a) Instala su driver en Windows.
+b) Configuración -> Impresoras -> la impresora -> Propiedades de impresora ->
+   pestaña Compartir -> "Compartir esta impresora" con el nombre: POS
+c) Admin -> Impresora y ajustes -> Conexión "USB — impresora compartida" ->
+   nombre: POS -> "Guardar e imprimir prueba".
+
+
+3. DÍA DEL EVENTO
+-----------------
+a) Enciende el router. Conecta el computador a ese WiFi (o por cable).
+b) Déjalo enchufado y con la tapa abierta. Mientras la ventana negra esté abierta, el
+   sistema evita que Windows se suspenda (igual puedes dejar Energía en "Nunca").
+c) Abre "POS Buddy Pocket" (ícono del Escritorio).
+d) En el computador: Abrir caja (nombre de caja, cajero, fondo inicial).
+e) Para sumar un celular:
+   - Conéctalo al WiFi del router y APAGA LOS DATOS MÓVILES
+     (si no, el teléfono puede ignorar el WiFi porque no tiene Internet).
+   - En el computador: Admin -> Conectar cajas -> escanea el QR con el celular.
+   - Abre caja en el celular con otro nombre (ej: "Caja 2").
+f) Cada venta imprime 1 ticket con el N° de pedido. El cliente lo lleva a cocina.
+   Si se necesita otro, usa Ventas -> el pedido -> Reimprimir (sale marcado REIMPRESION).
+   N° de operación (POS / transferencia): abajo aparece "Boleta anterior" y el botón
+   "Sugerido" con el número siguiente. Un toque lo carga; compáralo con la boleta.
+g) Cobro rápido: el POS viene marcado por defecto -> Cobrar -> Enter. Se cambia en
+   Admin -> Impresora y ajustes -> "Medio de pago por defecto".
+h) Se acabó un producto: en Vender toca "Agotados" -> toca el producto -> "Listo".
+   Queda en gris en todas las cajas. Para volver a venderlo, repite lo mismo.
+i) Sacar billetes de la caja durante el evento: pestaña "Caja" -> "− Retiro" -> monto
+   y motivo. El cierre lo descuenta solo (no imprime nada).
+   Para sumar sencillo: "+ Ingreso".
+j) Admin -> Cajas: ves todas las cajas abiertas con sus ventas y puedes cerrarlas
+   desde el computador.
+k) Nombre del pedido: al cobrar, escribe el nombre del cliente (opcional). Sale grande
+   en el ticket debajo del número.
+l) Medios de pago: Admin -> Impresora y ajustes -> "Medios de pago". Puedes renombrar,
+   ordenar, desactivar o agregar medios, y elegir si piden N° de operación (teclado
+   numérico en pantalla), una descripción o nada.
+m) Versiones de un producto (ej: Bebida -> Coca-Cola / Sprite): Admin -> Menú ->
+   el producto -> "Opciones" -> "+ Versión". Al vender, el cajero debe elegir una.
+   El buscador de Vender también encuentra versiones: "coca cola" muestra
+   Bebida lata · Coca-Cola y la abre ya elegida.
+n) Pantalla completa: botón ⛶ arriba a la derecha. En tablet/celular también puedes
+   usar "Agregar a pantalla de inicio" y abrirlo desde ese ícono.
+o) SIN CONEXIÓN: si una caja pierde el WiFi (o el computador se apaga), puede seguir
+   vendiendo. La venta queda guardada en ese equipo con un código provisorio (SC-1,
+   SC-2…) y NO imprime: avisa el pedido a cocina. Arriba aparece "📤 N sin subir".
+   Cuando vuelve la conexión se suben solas. En el computador (caja principal)
+   aparece "📥 N sin conexión": ahí eliges "Imprimir comanda" (si cocina no lo tiene)
+   o "Ya se entregó". Nunca se imprimen solas, para que no salgan todas juntas.
+   Importante: no recargues la página ni borres datos del navegador en una caja
+   mientras tenga ventas sin subir. No se puede cerrar una caja con ventas sin subir.
+
+
+4. ANTES DEL EVENTO (después del ensayo)
+----------------------------------------
+Borra las ventas de prueba: Admin -> Respaldo -> "Reiniciar ventas" (escribe REINICIAR).
+El menú y los ajustes se mantienen. El contador vuelve al pedido #1.
+
+
+5. AL TERMINAR
+--------------
+a) Cada caja: pestaña "Caja" -> cuenta el efectivo -> "Cerrar caja" (imprime el resumen
+   con los productos vendidos). También se pueden cerrar desde Admin -> Cajas.
+b) Admin -> Reporte -> "Imprimir resumen" (todo el evento en un ticket) y
+   "Exportar Excel". Ese archivo es el balance del evento.
+c) Respaldo completo: menú Inicio -> POS Buddy Pocket -> "Carpeta de datos y respaldos".
+   Si activaste la copia extra (punto 6), ya está también en el pendrive / Google Drive.
+
+
+6. RESPALDOS Y CAMBIO DE COMPUTADOR
+-----------------------------------
+- Cada venta se guarda al instante. Además hay un respaldo automático cada 5 minutos
+  y otro al cerrar cada caja.
+- COPIA EXTRA (recomendado): Admin -> Respaldo -> "Copia extra" -> escribe la carpeta
+  del pendrive (ej: E:\) o de Google Drive para escritorio (ej: G:\Mi unidad) ->
+  "Guardar y probar". Cada respaldo se copia ahí, en la carpeta
+  "POS Buddy Pocket respaldos" (quedan las últimas 40 copias).
+  Si el pendrive no está conectado, la venta sigue normal y Admin -> Respaldo avisa.
+- RESTAURAR (computador nuevo, o si algo se perdió): instala POS Buddy Pocket ->
+  Admin (PIN 1234) -> Respaldo -> "Restaurar un respaldo" -> elige el archivo más
+  reciente de "POS Buddy Pocket respaldos" (o un db.json) -> escribe RESTAURAR.
+  Vuelven el menú con fotos, las ventas, las cajas y los ajustes (también el PIN).
+  En el computador nuevo hay que volver a instalar y compartir la impresora USB
+  como "POS" y volver a escanear el QR en las cajas (cambia la IP).
+
+
+PROBLEMAS COMUNES
+-----------------
+- El celular no abre la página: revisa que esté en el WiFi del router, con los datos
+  móviles apagados. (El instalador ya abre el firewall; en la versión zip hay que ejecutar
+  "Permitir celulares" como administrador.)
+- Indicador rojo "SIN CONEXIÓN": el equipo perdió el WiFi o se cerró la ventana negra.
+  Si una venta queda a medias, la app la guarda y muestra "Reintentar" (no se duplica).
+- "No se imprimió el ticket": revisa papel, cable y la IP. La venta SÍ quedó guardada;
+  usa "Reimprimir".
+- Se cerró la ventana negra: vuelve a abrir "POS Buddy Pocket" desde el Escritorio.
+  No se pierde nada: cada venta se guarda en disco al instante.
+- Se cerró el navegador en una caja: vuelve a entrar y en "Cajas abiertas" toca "Retomar".
+
+VERSIÓN ZIP (sin instalador)
+----------------------------
+Solo si el instalador no funciona en ese computador: instala Node.js LTS desde
+https://nodejs.org, descomprime el zip, ejecuta "Permitir celulares" como administrador
+y abre "Iniciar POS Buddy Pocket.bat". En esta versión los datos quedan en la carpeta
+"data" dentro de la misma carpeta: no la borres.
