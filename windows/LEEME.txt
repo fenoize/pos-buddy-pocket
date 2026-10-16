@@ -2,12 +2,12 @@ POS BUDDY POCKET — Foodtruck POS
 ================================
 Desarrollado por diegoulloa.cl
 
-La versión está en VERSION.txt, arriba a la izquierda de la pantalla (ej: v1.2.0)
-y en la ventana negra. Revisa que coincidan antes de probar.
+La versión está en VERSION.txt y arriba a la izquierda de la pantalla (ej: v1.3.2).
+Revisa que coincidan antes de probar.
 
 ACTUALIZAR A UNA VERSIÓN NUEVA (sin perder ventas ni menú):
-cierra la ventana negra y ejecuta el instalador nuevo (POS-Buddy-Pocket-vX-Instalador.exe).
-Los datos están guardados aparte y no se tocan. Los celulares y tablets se recargan solos.
+ejecuta el instalador nuevo (POS-Buddy-Pocket-vX-Instalador.exe). Si el sistema está
+abierto, el instalador pregunta y lo cierra solo. Los datos están guardados aparte y no se tocan. Los celulares y tablets se recargan solos.
 
 Punto de venta que funciona SIN INTERNET. El computador es el "cerebro":
 guarda todas las ventas e imprime los tickets. Los celulares se conectan
@@ -25,13 +25,15 @@ b) El instalador deja:
    - Tus datos (menú, ventas, ajustes y respaldos) APARTE, en
      C:\ProgramData\POS Buddy Pocket\data. Desinstalar o actualizar NO los borra.
    - Un ícono "POS Buddy Pocket" en el Escritorio y en el menú Inicio
-     (ahí también está "Carpeta de datos y respaldos").
+     (ahí también están "Cerrar POS Buddy Pocket" y "Carpeta de datos y respaldos").
    - El permiso del firewall para que entren los celulares.
    Si tenías la versión anterior (carpeta en el Escritorio), el instalador ofrece
    copiar sus datos. Si no la encuentra, usa Admin -> Respaldo -> "Restaurar un respaldo"
    y elige el archivo data\db.json de la carpeta antigua.
-c) Abre "POS Buddy Pocket" desde el Escritorio. Se abre una ventana negra
-   (el servidor: NO la cierres) y el navegador con el sistema.
+c) Doble clic en el ícono "POS Buddy Pocket" del Escritorio. Se abre el navegador con el
+   sistema. El servidor queda funcionando en segundo plano: no hay ninguna ventana que
+   cuidar. Cerrar el navegador NO lo apaga; para abrirlo de nuevo, otra vez el ícono.
+   Para apagarlo: menú Inicio -> "Cerrar POS Buddy Pocket" (o apagar el computador).
 d) Activa la copia extra de respaldos (ver punto 6).
 e) En Admin (PIN inicial: 1234):
    - Menú: carga los productos y precios del evento. Toca el 📷 de cada producto
@@ -68,7 +70,7 @@ c) Admin -> Impresora y ajustes -> Conexión "USB — impresora compartida" ->
 3. DÍA DEL EVENTO
 -----------------
 a) Enciende el router. Conecta el computador a ese WiFi (o por cable).
-b) Déjalo enchufado y con la tapa abierta. Mientras la ventana negra esté abierta, el
+b) Déjalo enchufado y con la tapa abierta. Mientras POS Buddy Pocket esté abierto, el
    sistema evita que Windows se suspenda (igual puedes dejar Energía en "Nunca").
 c) Abre "POS Buddy Pocket" (ícono del Escritorio).
 d) En el computador: Abrir caja (nombre de caja, cajero, fondo inicial).
@@ -149,17 +151,21 @@ PROBLEMAS COMUNES
 - El celular no abre la página: revisa que esté en el WiFi del router, con los datos
   móviles apagados. (El instalador ya abre el firewall; en la versión zip hay que ejecutar
   "Permitir celulares" como administrador.)
-- Indicador rojo "SIN CONEXIÓN": el equipo perdió el WiFi o se cerró la ventana negra.
+- Indicador rojo "SIN CONEXIÓN": el equipo perdió el WiFi o el servidor se apagó
+  (en el computador: doble clic en el ícono "POS Buddy Pocket" para volver a abrirlo).
   Si una venta queda a medias, la app la guarda y muestra "Reintentar" (no se duplica).
 - "No se imprimió el ticket": revisa papel, cable y la IP. La venta SÍ quedó guardada;
   usa "Reimprimir".
-- Se cerró la ventana negra: vuelve a abrir "POS Buddy Pocket" desde el Escritorio.
+- Se apagó o reinició el computador: vuelve a abrir "POS Buddy Pocket" desde el Escritorio.
   No se pierde nada: cada venta se guarda en disco al instante.
+- Si sale "No se pudo iniciar": reinicia el computador y prueba de nuevo. El detalle
+  queda en servidor.log (menú Inicio -> "Carpeta de datos y respaldos").
 - Se cerró el navegador en una caja: vuelve a entrar y en "Cajas abiertas" toca "Retomar".
 
 VERSIÓN ZIP (sin instalador)
 ----------------------------
 Solo si el instalador no funciona en ese computador: instala Node.js LTS desde
 https://nodejs.org, descomprime el zip, ejecuta "Permitir celulares" como administrador
-y abre "Iniciar POS Buddy Pocket.bat". En esta versión los datos quedan en la carpeta
+y abre "Iniciar POS Buddy Pocket.bat" (abre una ventana negra: es el servidor, NO la
+cierres mientras se vende). En esta versión los datos quedan en la carpeta
 "data" dentro de la misma carpeta: no la borres.

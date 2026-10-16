@@ -65,15 +65,22 @@ const zip = path.join(OUT_DIR, `POS-Buddy-Pocket-v${VERSION}-Windows.zip`)
 execSync(`zip -rq "${zip}" "POS Buddy Pocket"`, { cwd: OUT_DIR })
 
 // 2) Instalador
-copyApp(STAGE)
-copyWindowsFile(path.join(ROOT, 'installer', 'POS Buddy Pocket.cmd'), path.join(STAGE, 'POS Buddy Pocket.cmd'))
-fs.mkdirSync(path.join(STAGE, 'node'))
-fs.copyFileSync(await nodeExe(), path.join(STAGE, 'node', 'node.exe'))
-const exe = path.join(OUT_DIR, `POS-Buddy-Pocket-v${VERSION}-Instalador.exe`)
 // makensis compilado localmente en .cache/nsis-3.13 (NSIS oficial para Windows + makensis para Mac).
 // Se arma con: scons makensis SKIPMISC=all SKIPPLUGINS=all SKIPSTUBS=all SKIPUTILS=all NSIS_CONFIG_CONST_DATA_PATH=no
 const NSISDIR = path.join(ROOT, '.cache', 'nsis-3.13')
-execFileSync(path.join(NSISDIR, 'makensis'), ['-V2', '-INPUTCHARSET', 'UTF8', `-DVERSION=${VERSION}`, `-DSRC=${STAGE}`, `-DOUTFILE=${exe}`, path.join(ROOT, 'installer', 'installer.nsi')], { stdio: 'inherit', env: { ...process.env, NSISDIR, LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' } })
+const makensis = (script, defines) =>
+  execFileSync(path.join(NSISDIR, 'makensis'), ['-V2', '-INPUTCHARSET', 'UTF8', `-DVERSION=${VERSION}`, ...Object.entries(defines).map(([k, v]) => `-D${k}=${v}`), path.join(ROOT, 'installer', script)], {
+    stdio: 'inherit',
+    env: { ...process.env, NSISDIR, LANG: 'en_US.UTF-8', LC_ALL: 'en_US.UTF-8' },
+  })
+
+copyApp(STAGE)
+// "POS Buddy Pocket.exe": abre el servidor oculto (sin ventana negra) y el navegador.
+makensis('launcher.nsi', { ICON: path.join(ROOT, 'windows', 'icon.ico'), OUTFILE: path.join(STAGE, 'POS Buddy Pocket.exe') })
+fs.mkdirSync(path.join(STAGE, 'node'))
+fs.copyFileSync(await nodeExe(), path.join(STAGE, 'node', 'node.exe'))
+const exe = path.join(OUT_DIR, `POS-Buddy-Pocket-v${VERSION}-Instalador.exe`)
+makensis('installer.nsi', { SRC: STAGE, OUTFILE: exe })
 fs.rmSync(STAGE, { recursive: true })
 
 console.log(`Listo:\n  ${exe}\n  ${zip}`)

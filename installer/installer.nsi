@@ -35,10 +35,10 @@ Var DataRoot
 !define MUI_UNICON "${SRC}\icon.ico"
 !define MUI_ABORTWARNING
 !define MUI_WELCOMEPAGE_TITLE "Instalar ${APPNAME} v${VERSION}"
-!define MUI_WELCOMEPAGE_TEXT "Punto de venta para eventos que funciona sin Internet.$\r$\n$\r$\nSe instalará el programa (con Node.js incluido), un acceso directo en el Escritorio y el permiso del firewall para que los celulares se conecten como caja.$\r$\n$\r$\nSi ya lo tenías instalado, se actualiza sin perder el menú, las ventas ni los ajustes."
+!define MUI_WELCOMEPAGE_TEXT "Punto de venta para eventos que funciona sin Internet.$\r$\n$\r$\nSe instalará el programa (con todo lo necesario incluido), un ícono en el Escritorio y el permiso del firewall para que los celulares se conecten como caja.$\r$\n$\r$\nSi ya lo tenías instalado, se actualiza sin perder el menú, las ventas ni los ajustes."
 !insertmacro MUI_PAGE_WELCOME
 !insertmacro MUI_PAGE_INSTFILES
-!define MUI_FINISHPAGE_TEXT "Listo. Abre POS Buddy Pocket con el ícono del Escritorio.$\r$\n$\r$\nTus datos quedan guardados aparte, en:$\r$\n$DataRoot$\r$\n$\r$\nRecomendado: en Admin → Respaldo activa la copia extra a un pendrive o Google Drive."
+!define MUI_FINISHPAGE_TEXT "Listo. Abre POS Buddy Pocket con el ícono del Escritorio: funciona en segundo plano (no hay ventanas que cuidar) y se abre en el navegador.$\r$\n$\r$\nPara cerrarlo: menú Inicio → Cerrar POS Buddy Pocket.$\r$\n$\r$\nTus datos quedan guardados aparte, en:$\r$\n$DataRoot$\r$\n$\r$\nRecomendado: en Admin → Respaldo activa la copia extra a un pendrive o Google Drive."
 !define MUI_FINISHPAGE_RUN
 !define MUI_FINISHPAGE_RUN_TEXT "Abrir POS Buddy Pocket ahora"
 !define MUI_FINISHPAGE_RUN_FUNCTION LaunchApp
@@ -52,14 +52,17 @@ Var DataRoot
 
 !insertmacro MUI_LANGUAGE "Spanish"
 
-; El servidor (ventana negra) bloquea los archivos: pedir que lo cierren antes de instalar o desinstalar.
+; El servidor bloquea los archivos: cerrarlo (con permiso) antes de instalar o desinstalar.
+!define PS_RUNNING 'powershell -NoProfile -NonInteractive -Command "if (Get-NetTCPConnection -LocalPort ${PORT} -State Listen -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }"'
+!define PS_STOP 'powershell -NoProfile -NonInteractive -Command "Get-NetTCPConnection -LocalPort ${PORT} -State Listen -ErrorAction SilentlyContinue | ForEach-Object { Stop-Process -Id $$_.OwningProcess -Force }"'
 !macro WaitServerClosed
-  retry:
-  nsExec::Exec 'powershell -NoProfile -NonInteractive -Command "if (Get-NetTCPConnection -LocalPort ${PORT} -State Listen -ErrorAction SilentlyContinue) { exit 0 } else { exit 1 }"'
+  nsExec::Exec '${PS_RUNNING}'
   Pop $0
   ${If} $0 == 0
-    MessageBox MB_RETRYCANCEL|MB_ICONEXCLAMATION "POS Buddy Pocket está abierto (la ventana negra del servidor).$\r$\n$\r$\nCiérrala y presiona Reintentar." IDRETRY retry
+    MessageBox MB_YESNO|MB_ICONQUESTION "POS Buddy Pocket está abierto. Hay que cerrarlo para continuar.$\r$\n$\r$\nLas ventas ya están guardadas. ¿Cerrarlo ahora?" IDYES +2
     Abort
+    nsExec::Exec '${PS_STOP}'
+    Sleep 1500
   ${EndIf}
 !macroend
 
@@ -84,7 +87,7 @@ FunctionEnd
 
 ; Abre la app como usuario normal (no como administrador) a través del Explorador.
 Function LaunchApp
-  Exec '"$WINDIR\explorer.exe" "$INSTDIR\${APPNAME}.cmd"'
+  Exec '"$WINDIR\explorer.exe" "$INSTDIR\${APPNAME}.exe"'
 FunctionEnd
 
 ; Si había una versión zip (sin instalador) en el Escritorio, ofrece traer sus datos.
@@ -118,6 +121,7 @@ Section "Instalar"
   ; Versión anterior del programa: se reemplaza entera (los datos están en otra carpeta).
   RMDir /r "$INSTDIR\dist"
   RMDir /r "$INSTDIR\server"
+  Delete "$INSTDIR\${APPNAME}.cmd" ; la primera v1.3.1 abría con una ventana negra (.cmd)
   File /r "${SRC}\*.*"
   WriteUninstaller "$INSTDIR\Desinstalar.exe"
 
@@ -132,9 +136,10 @@ Section "Instalar"
   nsExec::Exec 'netsh advfirewall firewall add rule name="${APPNAME}" dir=in action=allow program="$INSTDIR\node\node.exe" profile=any'
 
   ; Accesos directos (para todos los usuarios).
-  CreateShortCut "$DESKTOP\${APPNAME}.lnk" "$INSTDIR\${APPNAME}.cmd" "" "$INSTDIR\icon.ico" 0
+  CreateShortCut "$DESKTOP\${APPNAME}.lnk" "$INSTDIR\${APPNAME}.exe"
   CreateDirectory "$SMPROGRAMS\${APPNAME}"
-  CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME}.lnk" "$INSTDIR\${APPNAME}.cmd" "" "$INSTDIR\icon.ico" 0
+  CreateShortCut "$SMPROGRAMS\${APPNAME}\${APPNAME}.lnk" "$INSTDIR\${APPNAME}.exe"
+  CreateShortCut "$SMPROGRAMS\${APPNAME}\Cerrar ${APPNAME}.lnk" "$INSTDIR\${APPNAME}.exe" "/detener"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\Carpeta de datos y respaldos.lnk" "$DataRoot\data"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\Instrucciones.lnk" "$INSTDIR\LEEME.txt"
   CreateShortCut "$SMPROGRAMS\${APPNAME}\Desinstalar ${APPNAME}.lnk" "$INSTDIR\Desinstalar.exe"

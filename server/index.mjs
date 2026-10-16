@@ -4,6 +4,7 @@ import http from 'node:http'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
+import util from 'node:util'
 import { exec, spawn } from 'node:child_process'
 import { fileURLToPath } from 'node:url'
 import { createStore, EXTRA_FOLDER } from './store.mjs'
@@ -13,8 +14,35 @@ import { print, saleTicket, closeTicket, testTicket, eventSummaryTicket, toText,
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const DIST = path.join(ROOT, 'dist')
-const DATA = process.env.POS_DATA_DIR || path.join(ROOT, 'data')
+// --data <carpeta> y --log <archivo>: los usa "POS Buddy Pocket.exe" de la versión instalada (servidor oculto, sin ventana).
+const arg = (name) => {
+  const i = process.argv.indexOf(name)
+  return i > 0 ? process.argv[i + 1] : undefined
+}
+const DATA = arg('--data') || process.env.POS_DATA_DIR || path.join(ROOT, 'data')
 const PORT = Number(process.env.PORT) || 3000
+const READY_FILE = path.join(DATA, 'servidor.listo') // el .exe espera este archivo para saber que el servidor partió
+
+// Sin ventana no hay dónde ver los mensajes: se guardan también en un archivo (servidor.log, se rota a los 2 MB).
+const LOG = arg('--log')
+if (LOG) {
+  try {
+    fs.mkdirSync(path.dirname(LOG), { recursive: true })
+    if (fs.existsSync(LOG) && fs.statSync(LOG).size > 2_000_000) fs.renameSync(LOG, LOG + '.anterior')
+    const out = fs.createWriteStream(LOG, { flags: 'a' })
+    for (const k of ['log', 'error']) {
+      const orig = console[k].bind(console)
+      console[k] = (...a) => {
+        orig(...a)
+        out.write(`[${new Date().toLocaleString('es-CL')}] ${util.format(...a)}\n`)
+      }
+    }
+  } catch {}
+}
+process.on('uncaughtException', (err) => {
+  console.error('!! Error inesperado, el servidor se detiene:', err)
+  setTimeout(() => process.exit(1), 200)
+})
 
 const store = createStore(DATA)
 
@@ -523,10 +551,7 @@ function openBrowser(url) {
 server.on('error', (err) => {
   if (err.code === 'EADDRINUSE') {
     console.log(`\nPOS Buddy Pocket ya está corriendo en el puerto ${PORT}. Abriendo el navegador...`)
-    console.log('  Este computador no se suspenderá mientras esta ventana esté abierta')
-  console.log('  (igual déjalo enchufado y sin cerrar la tapa).\n')
-  keepAwake()
-  if (process.argv.includes('--open')) openBrowser(`http://localhost:${PORT}`)
+    if (process.argv.includes('--open')) openBrowser(`http://localhost:${PORT}`)
     setTimeout(() => process.exit(0), 1500)
   } else {
     console.error(err)
@@ -548,6 +573,9 @@ server.listen(PORT, '0.0.0.0', () => {
   console.log('  Este computador no se suspenderá mientras esta ventana esté abierta')
   console.log('  (igual déjalo enchufado y sin cerrar la tapa).\n')
   keepAwake()
+  try {
+    fs.writeFileSync(READY_FILE, String(process.pid))
+  } catch {}
   if (process.argv.includes('--open')) openBrowser(`http://localhost:${PORT}`)
 })
 
