@@ -538,6 +538,7 @@ server.listen(PORT, '0.0.0.0', () => {
   const urls = lanUrls()
   console.log('\n==============================================')
   console.log(`  POS Buddy Pocket v${VERSION} — servidor activo`)
+  console.log('  Desarrollado por diegoulloa.cl')
   console.log('==============================================')
   console.log(`  En este computador:  http://localhost:${PORT}`)
   for (const u of urls) console.log(`  Otras cajas (WiFi):  ${u}`)

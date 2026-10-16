@@ -29,7 +29,7 @@ function copyApp(dest) {
   fs.cpSync(path.join(ROOT, 'server'), path.join(dest, 'server'), { recursive: true })
   copyWindowsFile(path.join(ROOT, 'windows', 'LEEME.txt'), path.join(dest, 'LEEME.txt'))
   copyWindowsFile(path.join(ROOT, 'windows', 'icon.ico'), path.join(dest, 'icon.ico'))
-  fs.writeFileSync(path.join(dest, 'VERSION.txt'), crlf(`POS Buddy Pocket v${VERSION}\nGenerado: ${new Date().toLocaleString('es-CL')}\n`))
+  fs.writeFileSync(path.join(dest, 'VERSION.txt'), crlf(`POS Buddy Pocket v${VERSION}\nDesarrollado por diegoulloa.cl\nGenerado: ${new Date().toLocaleString('es-CL')}\n`))
 }
 
 // Descarga node.exe oficial (una vez; queda en .cache) y verifica su firma SHA-256 publicada por nodejs.org.

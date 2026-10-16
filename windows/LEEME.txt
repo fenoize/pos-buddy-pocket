@@ -1,5 +1,7 @@
 POS BUDDY POCKET — Foodtruck POS
 ================================
+Desarrollado por diegoulloa.cl
+
 La versión está en VERSION.txt, arriba a la izquierda de la pantalla (ej: v1.2.0)
 y en la ventana negra. Revisa que coincidan antes de probar.
 

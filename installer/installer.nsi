@@ -20,13 +20,14 @@ SetCompressor /SOLID lzma
 Name "${APPNAME}"
 OutFile "${OUTFILE}"
 InstallDir "$PROGRAMFILES64\${APPNAME}"
-BrandingText "${APPNAME} v${VERSION}"
+BrandingText "${APPNAME} v${VERSION} · diegoulloa.cl"
 VIProductVersion "${VERSION}.0"
 VIAddVersionKey /LANG=1034 "ProductName" "${APPNAME}"
 VIAddVersionKey /LANG=1034 "FileDescription" "Instalador de ${APPNAME}"
 VIAddVersionKey /LANG=1034 "FileVersion" "${VERSION}"
 VIAddVersionKey /LANG=1034 "ProductVersion" "${VERSION}"
-VIAddVersionKey /LANG=1034 "LegalCopyright" "Pagano's Burger"
+VIAddVersionKey /LANG=1034 "CompanyName" "diegoulloa.cl"
+VIAddVersionKey /LANG=1034 "LegalCopyright" "diegoulloa.cl"
 
 Var DataRoot
 
@@ -141,7 +142,8 @@ Section "Instalar"
   ; Aparece en Configuración → Aplicaciones.
   WriteRegStr HKLM "${REGKEY}" "DisplayName" "${APPNAME}"
   WriteRegStr HKLM "${REGKEY}" "DisplayVersion" "${VERSION}"
-  WriteRegStr HKLM "${REGKEY}" "Publisher" "Pagano's Burger"
+  WriteRegStr HKLM "${REGKEY}" "Publisher" "diegoulloa.cl"
+  WriteRegStr HKLM "${REGKEY}" "URLInfoAbout" "https://diegoulloa.cl"
   WriteRegStr HKLM "${REGKEY}" "DisplayIcon" "$INSTDIR\icon.ico"
   WriteRegStr HKLM "${REGKEY}" "InstallLocation" "$INSTDIR"
   WriteRegStr HKLM "${REGKEY}" "UninstallString" '"$INSTDIR\Desinstalar.exe"'

@@ -480,13 +480,13 @@ function SettingsTab() {
           <p className="text-sm text-gray-500">Se imprime al pie de cada ticket. Deja vacío lo que no quieras usar.</p>
         </div>
         <Field label="Información del local" hint="Una línea por renglón. La primera sale en negrita.">
-          <textarea className={inputClass} rows={4} value={s.storeInfo} onChange={(e) => setS({ ...s, storeInfo: e.target.value })} placeholder={"Pagano's Burger\nAv. Ejemplo 123, Santiago\nDelivery: +56 9 1234 5678"} />
+          <textarea className={inputClass} rows={4} value={s.storeInfo} onChange={(e) => setS({ ...s, storeInfo: e.target.value })} placeholder={"Mi Foodtruck\nAv. Ejemplo 123, Santiago\nDelivery: +56 9 1234 5678"} />
         </Field>
         <Field label="Texto sobre el QR">
-          <input className={inputClass} value={s.qrText} onChange={(e) => setS({ ...s, qrText: e.target.value })} placeholder="¡Síguenos en Instagram! @paganosburger" />
+          <input className={inputClass} value={s.qrText} onChange={(e) => setS({ ...s, qrText: e.target.value })} placeholder="¡Síguenos en Instagram! @mifoodtruck" />
         </Field>
         <Field label="Link del QR" hint="Escanea la vista previa con tu celular para comprobar que abre el link correcto.">
-          <input className={inputClass} value={s.qrUrl} onChange={(e) => setS({ ...s, qrUrl: e.target.value.trim() })} placeholder="https://instagram.com/paganosburger" inputMode="url" />
+          <input className={inputClass} value={s.qrUrl} onChange={(e) => setS({ ...s, qrUrl: e.target.value.trim() })} placeholder="https://instagram.com/mifoodtruck" inputMode="url" />
         </Field>
         <QrPreview url={s.qrUrl} />
       </section>

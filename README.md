@@ -1,6 +1,6 @@
 # POS Buddy Pocket
 
-Foodtruck POS offline para eventos de Pagano's. Un computador corre el servidor local y las cajas (el mismo computador y celulares) se conectan por el WiFi de un router sin Internet. Cada venta imprime un ticket que el cliente lleva a cocina.
+Foodtruck POS offline para eventos. Desarrollado por [diegoulloa.cl](https://diegoulloa.cl). Un computador corre el servidor local y las cajas (el mismo computador y celulares) se conectan por el WiFi de un router sin Internet. Cada venta imprime un ticket que el cliente lleva a cocina.
 
 ## Estructura
 

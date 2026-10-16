@@ -11,7 +11,7 @@ export function sampleMenu() {
     agregar(`${p}-a3`, 'Doble carne', 3000),
   ]
   return {
-    eventName: 'Evento Pagano\'s',
+    eventName: 'Mi evento',
     updatedAt: new Date().toISOString(),
     categories: [
       { id: 'cat-burger', name: 'Hamburguesas', sort: 1 },
